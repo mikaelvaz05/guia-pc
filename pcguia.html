@@ -1,0 +1,303 @@
+
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feijao com farinha</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #111827;
+            --bg: #f9fafb;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container { max-width: 100%; }
+
+        h1 { font-size: 1.4rem; text-align: center; margin-bottom: 5px; color: var(--primary); }
+        .subtitle { text-align: center; color: #6b7280; font-size: 0.85rem; margin-bottom: 25px; }
+
+        .section-title { 
+            font-size: 0.9rem; 
+            font-weight: bold; 
+            margin: 25px 0 10px; 
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--primary);
+            padding-left: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            padding: 20px 10px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+        }
+
+        button:active { transform: scale(0.92); background: #f3f4f6; }
+
+        .btn-intern { border-bottom: 4px solid var(--primary); color: var(--primary); }
+        .btn-perif { border-bottom: 4px solid var(--secondary); color: var(--secondary); }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 500px;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            float: right;
+            background: #f3f4f6; border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%; font-size: 22px;
+            font-weight: bold; color: #444;
+        }
+
+        .tech-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .danger-zone { border-left-color: var(--danger); background: #fff1f2; }
+        .success-zone { border-left-color: var(--secondary); background: #f0fdf4; }
+
+        h2 { font-size: 1.2rem; margin-top: 0; padding-right: 30px; color: var(--dark); }
+        h3 { font-size: 1rem; margin: 15px 0 8px; color: #1e293b; }
+        p, li { font-size: 0.9rem; line-height: 1.6; color: #475569; }
+        ul { padding-left: 18px; margin: 0; }
+        strong { color: #0f172a; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>computer brabo</h1>
+    <p class="subtitle">nigger</p>
+    
+    <div class="section-title">Componentes Internos de um pc</div>
+    <div class="grid">
+        <button class="btn-intern" onclick="abrirModal('cpu')">🧠<br>PROCESSADOR</button>
+        <button class="btn-intern" onclick="abrirModal('mobo')">🔌<br>PLACA-MÃE</button>
+        <button class="btn-intern" onclick="abrirModal('ram')">⚡<br>MEMÓRIA RAM</button>
+        <button class="btn-intern" onclick="abrirModal('gpu')">🎮<br>PLACA DE VÍDEO</button>
+        <button class="btn-intern" onclick="abrirModal('storage')">💾<br>ARMAZENAMENTO</button>
+        <button class="btn-intern" onclick="abrirModal('psu')">🔌<br>FONTE (PSU)</button>
+        <button class="btn-intern" onclick="abrirModal('cooler')">❄️<br>COOLERS</button>
+        <button class="btn-intern" onclick="abrirModal('case')">📦<br>GABINETE</button>
+    </div>
+
+    <div class="section-title">Periféricos</div>
+    <div class="grid">
+        <button class="btn-perif" onclick="abrirModal('monitor')">🖥️<br>MONITOR</button>
+        <button class="btn-perif" onclick="abrirModal('teclado')">⌨️<br>TECLADO</button>
+        <button class="btn-perif" onclick="abrirModal('mouse')">🖱️<br>MOUSE</button>
+        <button class="btn-perif" onclick="abrirModal('audio')">🎧<br>ÁUDIO</button>
+    </div>
+</div>
+
+<div id="meuModal" class="modal-overlay" onclick="fecharModalExterno(event)">
+    <div class="modal-content">
+        <button class="close-btn" onclick="fecharModal()">&times;</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    const info = {
+        cpu: {
+            titulo: "Processadores (CPU)",
+            conteudo: `<p>O cérebro do PC. A tecnologia evolui rápido:</p>
+            <div class="tech-card">
+                <strong>Intel:</strong> 
+                <ul>
+                    <li>Pentium/Celeron: Uso básico (Office).</li>
+                    <li>i3, i5, i7, i9: Categorias de performance.</li>
+                </ul>
+                <em>Importante:</em> Um i3 de 12ª geração supera i7s de gerações antigas (como 7ª ou 8ª).
+                <br><br>
+                <strong>AMD:</strong>
+                <ul>
+                    <li>Linha A / FX: Tecnologias antigas, evite hoje em dia.</li>
+                    <li><strong>Ryzen (3, 5, 7, 9):</strong> Modernos e eficientes. O rei do custo-benefício.</li>
+                </ul>
+            </div>`
+        },
+        mobo: {
+            titulo: "Placa-Mãe (Motherboard)",
+            conteudo: `<p>Conecta tudo. O chipset define os recursos:</p>
+            <div class="tech-card">
+                <strong>H ou A (ex: H610/A520):</strong> Entrada, baratas, sem overclock.
+                <br><br><strong>B (ex: B550/B760):</strong> Intermediárias. Suportam melhores memórias e mais SSDs.
+                <br><br><strong>Z ou X (ex: Z790/X670):</strong> Topo de linha para entusiastas.
+                <p><strong>Atenção:</strong> O Socket deve ser compatível com seu processador (Ex: Socket AM4 para Ryzen série 5000).</p>
+            </div>`
+        },
+        ram: {
+            titulo: "Memória RAM",
+            conteudo: `<p>A velocidade de troca de dados do sistema:</p>
+            <div class="tech-card">
+                <ul>
+                    <li><strong>DDR2/DDR3:</strong> Obsoletas, encontradas em PCs antigos.</li>
+                    <li><strong>DDR4:</strong> Padrão atual, bom custo-benefício (2666MHz a 3600MHz).</li>
+                    <li><strong>DDR5:</strong> Novidade ultra-rápida (4800MHz até 8000MHz+).</li>
+                </ul>
+                <p><strong>Dual Channel:</strong> Usar 2 pentes (ex: 2x 8GB) é muito melhor que apenas 1 de 16GB.</p>
+            </div>`
+        },
+        gpu: {
+            titulo: "Placa de Vídeo (GPU)",
+            conteudo: `<p>Foco em jogos e renderização profissional:</p>
+            <div class="tech-card">
+                <strong>NVIDIA:</strong> Tecnologias como DLSS (IA para FPS) e NVENC (para lives).
+                <br><br><strong>AMD:</strong> Geralmente oferece mais VRAM pelo preço.
+                <br><br><strong>VRAM:</strong> 8GB é o padrão hoje. Menos que isso sofre em jogos modernos pesados.
+            </div>`
+        },
+        storage: {
+            titulo: "Armazenamento",
+            conteudo: `<div class="tech-card">
+                <strong>HD:</strong> Apenas para arquivos lentos.
+                <br><strong>SSD SATA:</strong> O básico para qualquer PC.
+                <br><strong>SSD NVMe (M.2):</strong> Formato de "chiclete". Extremamente rápido, essencial para o Windows carregar em segundos.
+            </div>`
+        },
+        psu: {
+            titulo: "Fonte de Energia (PSU)",
+            conteudo: `<div class="tech-card danger-zone">
+                <strong>⚠️ Cuidado:</strong> Fontes genéricas "nominais" podem queimar o PC inteiro. Nunca economize aqui.
+            </div>
+            <div class="tech-card success-zone">
+                <strong>Selo 80 Plus:</strong> Garante eficiência.
+                <ul>
+                    <li>Bronze: Ótimo para gamers.</li>
+                    <li>Silver/Gold: Alta eficiência para máquinas potentes.</li>
+                </ul>
+            </div>`
+        },
+        cooler: {
+            titulo: "Coolers",
+            conteudo: `<div class="tech-card">
+                <strong>Cooler Box:</strong> Simples, vem na caixa do processador.
+                <br><br><strong>Air Cooler Torre:</strong> Grande dissipador com fans. Ótimo custo.
+                <br><br><strong>Water Cooler:</strong> Usa mangueiras e líquido. Ideal para i7/i9 e para estética. Radiadores de 240mm ou 360mm são os mais comuns.
+            </div>`
+        },
+        case: {
+            titulo: "Gabinetes",
+            conteudo: `<div class="tech-card">
+                <strong>Office:</strong> Pequeno e fechado. Esquenta muito.
+                <br><br><strong>Gamer Mesh:</strong> Frente em grade. Foco total em passar ar. Cabem cerca de 6 fans.
+                <br><br><strong>Aquário:</strong> Vidro na frente e lateral. Foco visual. Cabem de 9 a 12 fans.
+            </div>`
+        },
+        monitor: {
+            titulo: "Monitor",
+            conteudo: `<p>A qualidade do que você vê:</p>
+            <div class="tech-card">
+                <strong>Painel IPS:</strong> Cores reais e ângulos perfeitos.
+                <br><strong>Painel TN/VA:</strong> Mais baratos, focados em velocidade ou contraste.
+                <br><br><strong>Hertz (Hz):</strong> Quanto maior, mais fluida a imagem (60Hz vs 144Hz vs 240Hz).
+            </div>`
+        },
+        teclado: {
+            titulo: "Teclados",
+            conteudo: `<div class="tech-card">
+                <strong>Membrana:</strong> Barato e silencioso.
+                <br><strong>Mecânico:</strong> Switches individuais.
+                <ul>
+                    <li>Azul: Click barulhento, bom para digitar.</li>
+                    <li>Vermelho: Suave e rápido, bom para jogar.</li>
+                    <li>Marrom: O meio termo.</li>
+                </ul>
+            </div>`
+        },
+        mouse: {
+            titulo: "Mouse",
+            conteudo: `<div class="tech-card">
+                <strong>Sensor:</strong> O item mais importante. Sensores "PixArt" são referência.
+                <br><strong>DPI:</strong> Sensibilidade ajustável.
+                <br><strong>Shape:</strong> O formato que encaixa na sua mão (Pegada Palm, Claw ou Fingertip).
+            </div>`
+        },
+        audio: {
+            titulo: "Áudio",
+            conteudo: `<div class="tech-card">
+                <strong>Headset:</strong> Fone com microfone imbutido.
+                <br><strong>Headphone:</strong> Apenas áudio, geralmente com maior qualidade sonora.
+                <br><strong>Som 7.1:</strong> Efeito espacial para ouvir passos em jogos competitivos.
+            </div>`
+        }
+    };
+
+    function abrirModal(id) {
+        const item = info[id];
+        if(!item) return;
+        document.getElementById('modal-body').innerHTML = `<h2>${item.titulo}</h2>${item.conteudo}`;
+        document.getElementById('meuModal').style.display = 'block';
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function fecharModal() {
+        document.getElementById('meuModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function fecharModalExterno(e) {
+        if(e.target.id === 'meuModal') fecharModal();
+    }
+</script>
+
+</body>
+</html>
